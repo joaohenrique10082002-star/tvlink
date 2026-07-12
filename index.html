@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrir par — Phantom Flow</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0e1116; color: #d1d4dc; margin: 0;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #171b22; border: 1px solid #262b33; border-radius: 16px;
+    padding: 26px 22px; max-width: 380px; width: 100%;
+  }
+  .par { font-size: 26px; font-weight: 700; color: #fff; text-align: center; margin: 0; }
+  .tf { text-align: center; color: #7d838d; font-size: 13px; margin: 4px 0 22px; }
+  .secao { font-size: 11px; color: #6a6e78; text-transform: uppercase;
+           letter-spacing: .8px; margin: 18px 0 8px; font-weight: 600; }
+  a.btn {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: #e6edf3; background: #21262d;
+    border: 1px solid #2d333b; border-radius: 10px;
+    padding: 13px 15px; margin-bottom: 8px; font-size: 15px; font-weight: 600;
+  }
+  a.btn:active { background: #2d333b; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .grafico { background: #1c2740; border-color: #2a3f66; }
+  .rodape { text-align: center; color: #565b64; font-size: 11px; margin-top: 18px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 class="par" id="par">...</h1>
+  <div class="tf" id="tf"></div>
+
+  <div class="secao">📊 Gráfico</div>
+  <a class="btn grafico" id="tradingview" target="_blank">
+    <span class="dot" style="background:#2962ff"></span> TradingView
+  </a>
+
+  <div class="secao">💹 Corretoras</div>
+  <a class="btn" id="bybit"   target="_blank"><span class="dot" style="background:#f7a600"></span> Bybit</a>
+  <a class="btn" id="binance" target="_blank"><span class="dot" style="background:#f0b90b"></span> Binance</a>
+  <a class="btn" id="okx"     target="_blank"><span class="dot" style="background:#ffffff"></span> OKX</a>
+  <a class="btn" id="bitget"  target="_blank"><span class="dot" style="background:#00f0ff"></span> Bitget</a>
+  <a class="btn" id="mexc"    target="_blank"><span class="dot" style="background:#00b897"></span> MEXC</a>
+  <a class="btn" id="gate"    target="_blank"><span class="dot" style="background:#e6007a"></span> Gate.io</a>
+  <a class="btn" id="kucoin"  target="_blank"><span class="dot" style="background:#24ae8f"></span> KuCoin</a>
+
+  <div class="rodape">
+    💡 Abriu no navegador? Segure o dedo no botão<br>e escolha "Abrir no app".
+  </div>
+</div>
+
+<script>
+  const q   = new URLSearchParams(location.search);
+  const sym = (q.get("s") || "BTCUSDT").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const tf  = (q.get("i") || "60").replace(/[^A-Z0-9]/g, "");
+
+  // Separa a moeda base do quote (ex: SOLUSDT -> SOL + USDT)
+  const base  = sym.endsWith("USDT") ? sym.slice(0, -4) : sym;
+  const quote = "USDT";
+
+  const nomes = {"5":"5 minutos","15":"15 minutos","30":"30 minutos",
+                 "60":"1 hora","240":"4 horas","D":"1 dia"};
+
+  document.getElementById("par").textContent = sym;
+  document.getElementById("tf").textContent  = "Timeframe da análise: " + (nomes[tf] || tf);
+
+  // Cada corretora tem seu proprio formato de par nas URLs
+  const links = {
+    tradingview: "https://www.tradingview.com/chart/?symbol=BYBIT%3A" + sym + ".P&interval=" + tf,
+    bybit:       "https://www.bybit.com/trade/usdt/" + sym,
+    binance:     "https://www.binance.com/en/futures/" + sym,
+    okx:         "https://www.okx.com/trade-swap/" + base.toLowerCase() + "-" + quote.toLowerCase() + "-swap",
+    bitget:      "https://www.bitget.com/futures/usdt/" + sym,
+    mexc:        "https://futures.mexc.com/exchange/" + base + "_" + quote,
+    gate:        "https://www.gate.io/futures/USDT/" + base + "_" + quote,
+    kucoin:      "https://www.kucoin.com/futures/trade/" + base + quote + "M"
+  };
+
+  for (const [id, url] of Object.entries(links)) {
+    document.getElementById(id).href = url;
+  }
+</script>
+</body>
+</html>
